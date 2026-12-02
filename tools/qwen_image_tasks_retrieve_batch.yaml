@@ -39,8 +39,11 @@ output_schema:
       items:
         type: string
     data: {}
+    # Keep arbitrary JSON objects while avoiding Dify misclassifying them as File.
     result:
       type: object
+      allOf:
+      - type: object
 extra:
   python:
     source: tools/qwen_image_tasks_retrieve_batch.py
