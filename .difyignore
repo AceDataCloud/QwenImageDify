@@ -1,5 +1,9 @@
 .git
 .git/
+.gitignore
+.difyignore
+CAPABILITIES.md
+_assets/tutorial/
 .github/
 .env*
 .venv
