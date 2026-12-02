@@ -2,17 +2,17 @@
 
 # Qwen Image for Dify: step-by-step guide
 
-Generate one Qwen Image picture. This guide takes you from your first API key to the result in a Dify Workflow. Screenshots use Dify CE 1.17.1 in English; later versions may move the same controls.
+Generate one Qwen Image picture. This guide takes you from your first API key to the result in a Dify Workflow. Workflow screenshots use Dify CE 1.20.0 in English and synthetic responses in an isolated test environment; they do not show a real generation. Credential screenshots may show an older interface, and controls may move in other versions.
 
 [Read in Simplified Chinese](README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=qwenimagedify_readme_pricing)
 
 ## 1. Install the correct plugin
 
-Open [Qwen Image by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **Qwen Image**. Its card should say **From Marketplace**.
+Open [Qwen Image by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **Qwen Image**. Its card should say **From Marketplace**. The image below shows an isolated local-package fixture; Marketplace may still show an older version.
 
 If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
 
-![Installed plugin in Dify](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/451358bb459ab3e601d729e07438d145d5915da1/_assets/tutorial/01-installed.png)
+![Installed plugin in Dify](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/4b68fc102c838a512d5fba87a4e63152514cee9b/_assets/tutorial/01-installed.jpg)
 
 ## 2. Get an API key with the correct access
 
@@ -45,7 +45,7 @@ Open **Studio → Create → Create from Blank → Workflow**, name it, and crea
 
 Use the **+** button to add a **Tool**, select this plugin, and choose the exact action above. Rename the generation node **Qwen Image** and the query node **Retrieve completed task** to match the screenshots. Leave Start inputs empty for this fixed first example. Keep **Retry on Failure** off on the generation node.
 
-![Workflow connections](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/451358bb459ab3e601d729e07438d145d5915da1/_assets/tutorial/03-workflow.png)
+![Workflow connections](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/4b68fc102c838a512d5fba87a4e63152514cee9b/_assets/tutorial/03-workflow.jpg)
 
 Select **Qwen Image 3** and set these fields. Leave unmentioned optional fields empty.
 
@@ -62,15 +62,15 @@ Select **Qwen Image 3** and set these fields. Leave unmentioned optional fields 
 A single blue paper sphere on a cream background, studio product photograph, no text.
 ```
 
-Use the literal size `1024*1024` with an asterisk. To edit, keep the same tool and add **Image URLs** as a JSON array of accessible HTTPS references.
+Use the literal size `1024*1024` with an asterisk. To edit, keep the same tool and add **Image URLs** as a JSON array of accessible HTTPS references. The screenshot uses a synthetic prompt; use the example above for a real request.
 
-![Fill the generation or search parameters](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/451358bb459ab3e601d729e07438d145d5915da1/_assets/tutorial/03-configure.png)
+![Fill the generation or search parameters](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/4b68fc102c838a512d5fba87a4e63152514cee9b/_assets/tutorial/03-configure.jpg)
 
 ## 5. Wait for the same task and map the result
 
-Select **Qwen Image Retrieve Task**. In **Task ID**, click the variable picker (or type `/`) and choose **Qwen Image → task_id**. It must be the output variable from the generation node, not its name typed as plain text. Set **Wait up to seconds** to `240`; leave Trace ID empty for this example.
+Select **Qwen Image Retrieve Task**. In **Task ID**, click the variable picker (or type `/`) and choose **Qwen Image → task_id**. It must be the output variable from the generation node, not its name typed as plain text. Set **Wait up to seconds** to `240`; leave Trace ID empty for this example. The isolated screenshot uses `0` for an immediate fixture response.
 
-![Task ID variable binding](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/451358bb459ab3e601d729e07438d145d5915da1/_assets/tutorial/04-task-id.png)
+![Task ID variable binding](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/4b68fc102c838a512d5fba87a4e63152514cee9b/_assets/tutorial/04-task-id.jpg)
 
 Select **Output**, click **+** to add output fields, and choose the variables below from **Retrieve completed task**:
 
@@ -80,9 +80,8 @@ Select **Output**, click **+** to add output fields, and choose the variables be
 | success | success | Boolean |
 | task_id | task_id | String |
 | media_urls | media_urls | Array[String] |
-| result | result | Object |
 
-![Map the query outputs](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/451358bb459ab3e601d729e07438d145d5915da1/_assets/tutorial/05-output.png)
+![Map the query outputs](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/4b68fc102c838a512d5fba87a4e63152514cee9b/_assets/tutorial/05-output.jpg)
 
 Click **Test Run → Start Run**. Generation may finish before the bounded wait expires; otherwise `status=pending` is normal. **Do not rerun the whole workflow while it is pending**, because that submits a new generation. Copy its task ID and create a separate **Start → Qwen Image Retrieve Task → Output** workflow with that ID and a wait of 0 or 240. Query the same ID until `status=succeeded` and `success=true`; then open the links in `media_urls`. A green Dify workflow alone is not proof that the service task finished.
 
@@ -100,9 +99,9 @@ A completed result has this shape (the URL below illustrates the field; use your
 }
 ```
 
-![Actual completed Dify result](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/451358bb459ab3e601d729e07438d145d5915da1/_assets/tutorial/06-result.png)
+![Synthetic Dify fixture result](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/4b68fc102c838a512d5fba87a4e63152514cee9b/_assets/tutorial/06-result.jpg)
 
-Actual run example; your task ID and media URL will differ.
+This screenshot uses a synthetic fixture, not a real API result. The example.invalid URL is not a generated image; use the URL returned by your own completed task.
 
 ## Troubleshooting
 
@@ -115,7 +114,7 @@ Actual run example; your task ID and media URL will differ.
 | Timeout / 5xx / failed task | Inspect the original task or request history before resubmitting. Contact support with task/trace ID, never your key. |
 | Media link will not load | Check the task is terminal and the returned link is accessible from the Dify server/browser. |
 
-[Download the ready-to-import workflow](https://github.com/AceDataCloud/QwenImageDify/raw/refs/heads/main/docs/quickstart.dify.yml). Import it in Studio, then configure your own key; the file contains no credentials.
+[Download the ready-to-import workflow](https://github.com/AceDataCloud/QwenImageDify/raw/refs/heads/main/docs/quickstart.dify.yml). Import it in Studio, then configure your own key; the file contains no credentials and includes additional optional outputs.
 
 ## Privacy, cost and support
 

@@ -1,6 +1,6 @@
 {
-  "captured": "2026-10-09",
-  "provenance": "Live Dify configuration screenshots and prior real successful results; no new paid generation. Sidebar/identity areas redacted; no success state modified.",
+  "captured": "2026-12-03",
+  "provenance": "Qwen workflow screenshots are real captures from isolated Dify CE 1.20.0 using a synthetic TLS API fixture; no real service or paid call. Key screenshots remain previously redacted captures. Cropping only; no UI content fabricated.",
   "key_source": {
     "captured_at": "2026-10-08T17:15:13.782Z",
     "source_url": "https://platform.acedata.cloud/console/applications",
@@ -32,37 +32,52 @@
       "sha256": "5de57fb2f4ad948d785a3bf5696ad664cc9f3f234e06b538c8449e8366df1570"
     },
     {
-      "path": "_assets/tutorial/03-workflow.png",
-      "sha256": "1e9e89f69c5a8722d94327bedbbc12200bfd8f4abbfbc8bb008841887c1b8418"
+      "path": "_assets/tutorial/03-workflow.jpg",
+      "sha256": "9f62e2dd8471ba680b873a7da8d74538be60da83a432c7c3ae8c78abe2ae0073"
     },
     {
-      "path": "_assets/tutorial/03-configure.png",
-      "sha256": "4a2471b28cf9052b32e2a4ec6bba292ca431320db5d224fa42c84a2f020e9922"
+      "path": "_assets/tutorial/03-configure.jpg",
+      "sha256": "26425a5fa7c51a58c293b1b6bede33c965063a654b53e536775319d292e8dfea"
     },
     {
       "path": "_assets/tutorial/create-api-key-en.png",
       "sha256": "977c06780b36ca33f2fb3ba546e2594efe5895400e4cb58d842eb564c3bb09da"
     },
     {
-      "path": "_assets/tutorial/01-installed.png",
-      "sha256": "e85f96a34cef02b7ec4b383cb5b27625420022514fbdd97c246508bd076242ba"
+      "path": "_assets/tutorial/01-installed.jpg",
+      "sha256": "5a10bb23ee9582c07417043b948c7beb5e05acf9b7996f95c2adaa5dc93c89d4"
     },
     {
-      "path": "_assets/tutorial/06-result.png",
-      "sha256": "bd4aa5439d3e5c1d4f61ff1f5a730b1d72e344efd09c2f09c02537f9162eaeb8"
+      "path": "_assets/tutorial/06-result.jpg",
+      "sha256": "9c28d686de8a2f6ae84b18e201d66a2ac10738e8fa905bbb761ab15a03f78a66"
     },
     {
-      "path": "_assets/tutorial/04-task-id.png",
-      "sha256": "72b64edd27f4f50b67336667a5306d61c139b9f0e44aa78e2bcc44e359717a8a"
+      "path": "_assets/tutorial/04-task-id.jpg",
+      "sha256": "a0dcb869652aa340060c4b66f7f091290c089a5fa7538e7ef3ef814ebd2f43d6"
     },
     {
-      "path": "_assets/tutorial/05-output.png",
-      "sha256": "952e20414a98f18e82a03853b4e9e594fdf060a9b4713a40b76eedeeb07818a1"
+      "path": "_assets/tutorial/05-output.jpg",
+      "sha256": "77a988d01802d7abca25f77ba143f3afc263c1256b474dcec99afddcad2f82a0"
     },
     {
       "path": "_assets/tutorial/get-api-key-en.png",
       "sha256": "b63787f2bd15af82fef9ab61c99e11c454355ac86e91f7f94559386b795069b7"
     }
   ],
-  "published_screenshot_language": "English only"
+  "published_screenshot_language": "English only",
+  "fixture": {
+    "plugin": "acedatacloud/qwen-image:0.0.7 provisional local package",
+    "service": "local synthetic HTTPS server on an internal Docker network",
+    "task_id": "00000000-0000-4000-8000-000000000001",
+    "trace_id": "synthetic-trace",
+    "output_url": "https://example.invalid/synthetic-result.png",
+    "real_service_calls": 0,
+    "paid_calls": 0,
+    "first_run_outputs": [
+      "status",
+      "success",
+      "task_id",
+      "media_urls"
+    ]
+  }
 }
