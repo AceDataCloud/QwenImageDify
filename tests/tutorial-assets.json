@@ -66,7 +66,7 @@
   ],
   "published_screenshot_language": "English only",
   "fixture": {
-    "plugin": "acedatacloud/qwen-image:0.0.7 provisional local package",
+    "plugin": "acedatacloud/qwen-image: 0.0.6 for the configuration and task-binding screenshots; provisional 0.0.7 for the installed card, workflow, output mapping and result screenshots. Tool runtime and icon are identical.",
     "service": "local synthetic HTTPS server on an internal Docker network",
     "task_id": "00000000-0000-4000-8000-000000000001",
     "trace_id": "synthetic-trace",
