@@ -1,16 +1,14 @@
 # Qwen Image Dify 插件：手把手教程
 
-生成一张 Qwen Image 图片。从获取 Key 开始，按下面步骤在 Dify 中看到第一次结果。工作流截图来自 Dify CE 1.20.0 英文界面，在隔离环境中使用合成响应，不代表真实生成。凭据截图可能是旧版界面，其他版本可能调整菜单位置。
+生成一张 Qwen Image 图片。从获取 Key 开始，按下面步骤在 Dify 中看到第一次结果。工作流截图来自 Dify CE 1.20.0 英文界面，在隔离环境中使用合成响应，不代表真实生成。凭据截图可能是旧版界面，其他版本可能调整菜单位置。本插件为 Ace Data Cloud 独立集成，未声称获得阿里巴巴或 Qwen 团队的授权或背书。
 
 [English](https://github.com/AceDataCloud/QwenImageDify/blob/main/README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=dify&utm_medium=referral&utm_campaign=evergreen&utm_content=qwenimagedify_readme_pricing)
 
 ## 1. 安装正确的插件
 
-打开 [Qwen Image 官方市场页](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image)，确认作者是 **acedatacloud**，点击 **Install（安装）**并选择你的 Dify 工作区。回到 Dify，进入 **Integrations（集成）→ Tools（工具）→ Tool Plugin（工具插件）**，找到 **Qwen Image**，卡片应显示 **From Marketplace**。下图来自隔离环境的本地包；正式市场可能仍显示旧版。
+打开 [Qwen Image 官方市场页](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image)，确认作者是 **acedatacloud**，点击 **Install（安装）**并选择你的 Dify 工作区。回到 Dify，进入 **Integrations（集成）→ Tools（工具）→ Tool Plugin（工具插件）**，找到 **Qwen Image by Ace Data Cloud**，卡片应显示 **From Marketplace**。早期版本可能显示简称 **Qwen Image**。
 
 如果无法访问市场，请让 Dify 管理员检查安装权限和网络；插件需要能通过 HTTPS 连接 `api.acedata.cloud`。
-
-![Installed plugin in Dify](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/4b68fc102c838a512d5fba87a4e63152514cee9b/_assets/tutorial/01-installed.jpg)
 
 ## 2. 获取能调用该服务的 API Key
 
@@ -28,7 +26,7 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 
 ## 3. 在 Dify 中保存凭据
 
-1. 进入 **Integrations → Tools → Tool Plugin → Qwen Image**。
+1. 进入 **Integrations → Tools → Tool Plugin → Qwen Image by Ace Data Cloud**。
 2. 点击 **API Key Authorization Configuration（API Key 授权配置）**。如果已有凭据，先点 **1 Authorization**，再进入配置。
 3. **Authorization Name（授权名称）**填写 `Ace Data Cloud`；**Ace Data Cloud Bearer Token** 填刚复制的 Key。
 4. 选择谁可以使用该凭据，点 **Save（保存）**。不要把 Key 放进提示词或导出的工作流。
@@ -41,9 +39,7 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 
 **Start → Qwen Image 3（Qwen Image 3） → Qwen Image Retrieve Task（查询任务） → Output**。
 
-把生成节点重命名为 **Qwen Image**，查询节点命名为 **Retrieve completed task**，便于对照截图。首跑先用固定参数，Start 不用加输入。生成节点的 **Retry on Failure（失败重试）**保持关闭。
-
-![节点连线总览](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/4b68fc102c838a512d5fba87a4e63152514cee9b/_assets/tutorial/03-workflow.jpg)
+把生成节点重命名为 **Qwen Image**，查询节点命名为 **Retrieve completed task**，方便在输出节点识别两步。首跑先用固定参数，Start 不用加输入。生成节点的 **Retry on Failure（失败重试）**保持关闭。
 
 选中生成/调用节点，按表填写；没有列出的可选参数先留空。
 
@@ -60,15 +56,11 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 A single blue paper sphere on a cream background, studio product photograph, no text.
 ```
 
-尺寸原样填写 `1024*1024`，中间是星号。编辑仍使用该工具，另加 **Image URLs**，填写可访问 HTTPS 图片链接的 JSON 数组。截图中的提示词是合成测试输入；真实请求可使用上面的示例。
-
-![填写实际参数](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/4b68fc102c838a512d5fba87a4e63152514cee9b/_assets/tutorial/03-configure.jpg)
+尺寸原样填写 `1024*1024`，中间是星号。编辑仍使用该工具，另加 **Image URLs**，填写可访问 HTTPS 图片链接的 JSON 数组。首次运行可使用上面的提示词。
 
 ## 5. 绑定同一个任务并等待结果
 
-选中 **Qwen Image Retrieve Task**。在 **Task ID（任务 ID）**框点击变量选择器（或输入 `/`），选择 **Qwen Image → task_id**。必须选生成节点的输出变量，不能把变量名称作为普通文字输入。**Wait up to seconds（最长等待秒数）**填 `240`，本例 Trace ID 留空。隔离截图使用 `0`，因为测试响应立即返回。
-
-![选择生成节点的task_id变量](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/4b68fc102c838a512d5fba87a4e63152514cee9b/_assets/tutorial/04-task-id.jpg)
+选中 **Qwen Image Retrieve Task**。在 **Task ID（任务 ID）**框点击变量选择器（或输入 `/`），选择 **Qwen Image → task_id**。必须选生成节点的输出变量，不能把变量名称作为普通文字输入。**Wait up to seconds（最长等待秒数）**填 `240`，本例 Trace ID 留空。
 
 选中 **Output**，点击 **+** 添加以下输出，并从 **Retrieve completed task** 节点选择对应变量：
 
