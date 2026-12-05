@@ -1,5 +1,7 @@
 # Privacy policy — Qwen Image by Ace Data Cloud
 
+Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by Alibaba or the Qwen team. The plugin icon is original artwork for this integration.
+
 Effective date: 2026-10-07. Maintainer/contact: Ace Data Cloud, dev@acedata.cloud.
 
 This plugin sends your API key in an HTTPS Authorization header to `api.acedata.cloud`. It sends the inputs you choose for the selected Qwen Image operation, including prompts, text, settings, reference media URLs and identifiers as applicable. Such inputs may contain personal information if you include it. The API receives ordinary connection metadata, including the Dify server's IP address, and usage information required to operate and bill the service.
