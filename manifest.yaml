@@ -1,12 +1,12 @@
-version: 0.0.9
+version: 0.0.10
 type: plugin
 author: acedatacloud
 name: qwen-image
 label:
-  en_US: Qwen Image by Ace Data Cloud
-  zh_Hans: Qwen Image（Ace Data Cloud）
-  ja_JP: Qwen Image by Ace Data Cloud
-  pt_BR: Qwen Image por Ace Data Cloud
+  en_US: Qwen Image
+  zh_Hans: Qwen Image
+  ja_JP: Qwen Image
+  pt_BR: Qwen Image
 description:
   en_US: Independent Ace Data Cloud integration for Qwen Image in Dify workflows.
   zh_Hans: 由 Ace Data Cloud 提供，可在 Dify 工作流中使用 Qwen Image 的独立集成。
