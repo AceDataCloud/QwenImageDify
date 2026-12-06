@@ -8,7 +8,13 @@ Generate a Qwen Image picture from a prompt or edit an image with a reference. A
 
 ## 1. Install
 
-Install [Qwen Image](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image) from Dify Marketplace. For a local install, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/QwenImageDify/releases/latest) and choose **Plugins → Install Plugins → Local Package** if your workspace supports local packages.
+### Install from Dify Marketplace
+
+Open [Qwen Image](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image) in Dify Marketplace, select **Install**, and choose your workspace.
+
+### Install a local package
+
+If your workspace allows local packages, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/QwenImageDify/releases/latest). In Dify, choose **Plugins → Install Plugins → Local Package** and upload the file.
 
 The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 

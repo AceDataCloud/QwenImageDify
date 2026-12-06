@@ -8,7 +8,13 @@
 
 ## 1. 安装插件
 
-在 Dify Marketplace 安装 [Qwen Image](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image)。若工作区允许本地安装，也可从 [GitHub Releases](https://github.com/AceDataCloud/QwenImageDify/releases/latest) 下载 `.difypkg`，选择 **Plugins → Install Plugins → Local Package** 安装。
+### 从 Dify Marketplace 安装
+
+在 Dify Marketplace 打开 [Qwen Image](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image)，选择 **Install（安装）** 和目标工作区。
+
+### 本地安装
+
+若工作区允许安装本地包，从 [GitHub Releases](https://github.com/AceDataCloud/QwenImageDify/releases/latest) 下载 `.difypkg`。在 Dify 选择 **Plugins → Install Plugins → Local Package**，上传下载的文件。
 
 插件需要能通过 HTTPS 访问 `api.acedata.cloud`。
 
