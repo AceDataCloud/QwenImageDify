@@ -1,12 +1,12 @@
-# Qwen Image for Dify: step-by-step guide
+# Qwen Image for Dify
 
-Generate one Qwen Image picture. This guide takes you from your first API key to the result in a Dify Workflow. Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by Alibaba or the Qwen team. Workflow screenshots use Dify CE 1.20.0 in English and synthetic responses in an isolated test environment; they do not show a real generation. Credential screenshots may show an older interface, and controls may move in other versions.
+Generate one Qwen Image picture. Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by Alibaba or the Qwen team. Workflow screenshots use Dify CE 1.20.0 in English and synthetic responses in an isolated test environment; they do not show a real generation. Credential screenshots may show an older interface, and controls may move in other versions.
 
 [Read in Simplified Chinese](https://github.com/AceDataCloud/QwenImageDify/blob/main/readme/README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
 
-## 1. Install the correct plugin
+## 1. Install
 
-Open [Qwen Image by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **Qwen Image**. Its card should say **From Marketplace**. Earlier versions may display the shorter label **Qwen Image**.
+Open [Qwen Image](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image) in Dify Marketplace, choose **Install**, and select your workspace. In Dify, open **Integrations → Tools → Tool Plugin → Qwen Image**.
 
 If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
 
