@@ -4,17 +4,17 @@
 
 Generate one Qwen Image picture. This guide takes you from your first API key to the result in a Dify Workflow. Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by Alibaba or the Qwen team. Workflow screenshots use Dify CE 1.20.0 in English and synthetic responses in an isolated test environment; they do not show a real generation. Credential screenshots may show an older interface, and controls may move in other versions.
 
-[Read in Simplified Chinese](README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=qwenimagedify_readme_pricing)
+[Read in Simplified Chinese](README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
 
 ## 1. Install the correct plugin
 
-Open [Qwen Image by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **Qwen Image by Ace Data Cloud**. Its card should say **From Marketplace**. Earlier versions may display the shorter label **Qwen Image**.
+Open [Qwen Image by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **Qwen Image**. Its card should say **From Marketplace**. Earlier versions may display the shorter label **Qwen Image**.
 
 If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
 
 ## 2. Get an API key with the correct access
 
-1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=qwenimagedify_readme_api_key).
+1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen).
 2. Find **General application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. For this tutorial, check **Qwen Image** access and current pricing/balance before generating.
 3. If the **General application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
 
@@ -28,7 +28,7 @@ Copy only the token string. Do not add `Bearer `, quotation marks, or the screen
 
 ## 3. Authorize Qwen Image in Dify
 
-1. Open **Integrations → Tools → Tool Plugin → Qwen Image by Ace Data Cloud**.
+1. Open **Integrations → Tools → Tool Plugin → Qwen Image**.
 2. Click **API Key Authorization Configuration**. If an authorization already exists, click **1 Authorization** first, then the configuration button.
 3. Enter an **Authorization Name**, such as `Ace Data Cloud`, and paste the copied token into **Ace Data Cloud Bearer Token**.
 4. Choose who may use the credential and click **Save**. Never put a key in a prompt or workflow export.
