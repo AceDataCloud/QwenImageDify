@@ -2,7 +2,9 @@
 
 Generate a Qwen Image picture from a prompt or edit an image with a reference. Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by Alibaba or the Qwen team.
 
-[Simplified Chinese](https://github.com/AceDataCloud/QwenImageDify/blob/main/readme/README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/9a33d10b-9f5d-438f-9701-c34906a2d891?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) · [Download workflow](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/main/docs/quickstart.dify.yml)
+[Simplified Chinese](https://github.com/AceDataCloud/QwenImageDify/blob/main/readme/README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/9a33d10b-9f5d-438f-9701-c34906a2d891?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
+
+> **Generate your first image.** Install the plugin and configure your Ace API key. [Import the example workflow](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/v0.1.2/docs/quickstart.dify.yml) in Studio, select your credential, and choose **Test Run**. Open the image link in `media_urls`. If the task is pending, look up the original `task_id`.
 
 ## 1. Install
 
@@ -109,8 +111,6 @@ This screenshot uses a synthetic fixture, not a real API result. The example.inv
 | HTTP 429 | Wait, reduce concurrency and check service limits; do not enable automatic paid retries. |
 | Timeout / 5xx / failed task | Inspect the original task or request history before resubmitting. Contact support with task/trace ID, never your key. |
 | Media link will not load | Check the task is terminal and the returned link is accessible from the Dify server/browser. |
-
-[Download the ready-to-import workflow](https://github.com/AceDataCloud/QwenImageDify/raw/refs/heads/main/docs/quickstart.dify.yml). Import it in Studio, then configure your own key; the file contains no credentials and includes additional optional outputs.
 
 ## Privacy, cost and support
 
