@@ -2,25 +2,25 @@
 
 # Qwen Image Dify 插件
 
-生成一张 Qwen Image 图片。工作流截图展示使用示例响应的测试。本插件为 Ace Data Cloud 独立集成，未声称获得阿里巴巴或 Qwen 团队的授权或背书。
+用提示词生成 Qwen Image 图片，或通过参考图编辑图片。本插件为 Ace Data Cloud 独立集成。Ace Data Cloud 未声称与阿里巴巴或 Qwen 团队有隶属关系或获得其背书。
 
-[English](README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
+[English](README.md) · [服务和价格](https://platform.acedata.cloud/services/9a33d10b-9f5d-438f-9701-c34906a2d891?utm_source=github&utm_medium=referral&utm_campaign=evergreen) · [下载工作流](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/main/docs/quickstart.dify.yml)
 
 ## 1. 安装插件
 
-在 Dify Marketplace 打开 [Qwen Image](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image)，点击 **Install（安装）**并选择工作区。在 Dify 中打开 **Integrations → Tools → Tool Plugin → Qwen Image**。
+在 Dify Marketplace 安装 [Qwen Image](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image)。若工作区允许本地安装，也可从 [GitHub Releases](https://github.com/AceDataCloud/QwenImageDify/releases/latest) 下载 `.difypkg`，选择 **Plugins → Install Plugins → Local Package** 安装。
 
-如果无法访问市场，请让 Dify 管理员检查安装权限和网络；插件需要能通过 HTTPS 连接 `api.acedata.cloud`。
+插件需要能通过 HTTPS 访问 `api.acedata.cloud`。
 
 ## 2. 获取能调用该服务的 API Key
 
 1. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen)。
-2. 找到 **通用应用**。通用应用 Key 可用于账号有权使用的多个服务；服务专用 Key 仅限对应服务。本教程需要核对 **Qwen Image** 的调用权限、余额和当前价格。
+2. 找到 **通用应用**。若没有这个卡片，点击 **初始化通用应用**。通用应用 Key 可用于账号有权使用的多个服务；服务专用 Key 仅限对应服务。首次运行前，检查 **Qwen Image** 的调用权限、余额和当前价格。
 3. 如果 **通用应用** 卡片上没有 Key，先点击 **创建 API Key**。然后点击图中 **①复制** 使用当前 Key；要给 Dify 单独创建一个 Key，点击 **②管理密钥**，再点右上角 **创建**。
 
 ![复制已有Key或打开管理密钥](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/451358bb459ab3e601d729e07438d145d5915da1/_assets/tutorial/get-api-key-en.png)
 
-4. 为单独创建的 Key 填名称，例如 `Dify tutorial`，按需设置用量、过期时间和 API 限制，点击 **创建**，再从列表或应用页复制 Key。如果启用了 **Allowed APIs / 允许的 API**，应同时包含本例所需的生成和任务查询接口：`/qwen-image/images`, `/qwen-image/tasks`。
+4. 为单独创建的 Key 填名称，例如 `Dify`，按需设置用量、过期时间和 API 限制，点击 **创建**，再从列表或应用页复制 Key。如果启用了 **Allowed APIs / 允许的 API**，应同时包含本例所需的生成和任务查询接口：`/qwen-image/images`, `/qwen-image/tasks`。
 
 ![创建独立的Dify凭据](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/451358bb459ab3e601d729e07438d145d5915da1/_assets/tutorial/create-api-key-en.png)
 
@@ -100,7 +100,7 @@ A single blue paper sphere on a cream background, studio product photograph, no 
 | 现象 | 处理方法 |
 |---|---|
 | 授权失败、401/403 | 重新复制完整 API Token，去掉 `Bearer `；检查服务权限、余额、过期时间和允许的 API。 |
-| 参数错误、400 | 核对示例中的模型、操作、分辨率和 JSON 格式，不要混用不同操作的字段。 |
+| 参数错误、400 | 尺寸使用 1024*1024 等支持值并核对图片数量；编辑时填写可访问的图片 URL。 |
 | `pending` / 媒体列表为空 | 继续查原任务 ID，不重新生成。 |
 | 429 限流 | 稍后再试并降低并发；不要打开付费生成的自动重试。 |
 | 超时、5xx、任务失败 | 先看原任务与请求历史，再决定是否重提；联系支持只提供 task_id/trace_id，不提供 Key。 |

@@ -1,24 +1,24 @@
 # Qwen Image for Dify
 
-Generate one Qwen Image picture. Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by Alibaba or the Qwen team. Workflow screenshots use Dify CE 1.20.0 in English and synthetic responses in an isolated test environment; they do not show a real generation. Credential screenshots may show an older interface, and controls may move in other versions.
+Generate a Qwen Image picture from a prompt or edit an image with a reference. Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by Alibaba or the Qwen team.
 
-[Read in Simplified Chinese](https://github.com/AceDataCloud/QwenImageDify/blob/main/readme/README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
+[Simplified Chinese](https://github.com/AceDataCloud/QwenImageDify/blob/main/readme/README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/9a33d10b-9f5d-438f-9701-c34906a2d891?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) · [Download workflow](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/main/docs/quickstart.dify.yml)
 
 ## 1. Install
 
-Open [Qwen Image](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image) in Dify Marketplace, choose **Install**, and select your workspace. In Dify, open **Integrations → Tools → Tool Plugin → Qwen Image**.
+Install [Qwen Image](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image) from Dify Marketplace. For a local install, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/QwenImageDify/releases/latest) and choose **Plugins → Install Plugins → Local Package** if your workspace supports local packages.
 
-If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
+The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 
 ## 2. Get an API key with the correct access
 
 1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen).
-2. Find **General application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. For this tutorial, check **Qwen Image** access and current pricing/balance before generating.
-3. If the **General application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
+2. Find **General Application**. If it is missing, choose **Initialize General Application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. Before the first run, check **Qwen Image** access and current pricing and balance.
+3. If the **General Application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
 
 ![Copy an existing API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/451358bb459ab3e601d729e07438d145d5915da1/_assets/tutorial/get-api-key-en.png)
 
-4. For a separate key created through **Manage Keys**, give it a name, such as `Dify tutorial`. Set expiration and usage/API restrictions only as needed, then click **Create**. Return to the key list or application card and copy the key. If **Allowed APIs** is enabled, include both the generation and task-query APIs used here: `/qwen-image/images`, `/qwen-image/tasks`.
+4. For a separate key created through **Manage Keys**, give it a name, such as `Dify`. Set expiration and usage/API restrictions only as needed, then click **Create**. Return to the key list or application card and copy the key. If **Allowed APIs** is enabled, include both the generation and task-query APIs used here: `/qwen-image/images`, `/qwen-image/tasks`.
 
 ![Create an optional separate key](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/451358bb459ab3e601d729e07438d145d5915da1/_assets/tutorial/create-api-key-en.png)
 
@@ -89,7 +89,7 @@ A completed result has this shape (the URL below illustrates the field; use your
 }
 ```
 
-![Synthetic Dify fixture result](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/4b68fc102c838a512d5fba87a4e63152514cee9b/_assets/tutorial/06-result.jpg)
+![Dify output with an illustrative image URL](https://raw.githubusercontent.com/AceDataCloud/QwenImageDify/4b68fc102c838a512d5fba87a4e63152514cee9b/_assets/tutorial/06-result.jpg)
 
 This screenshot uses a synthetic fixture, not a real API result. The example.invalid URL is not a generated image; use the URL returned by your own completed task.
 
@@ -98,7 +98,7 @@ This screenshot uses a synthetic fixture, not a real API result. The example.inv
 | What you see | What to do |
 |---|---|
 | Authorization fails / 401 or 403 | Copy the full API token, remove `Bearer `, check service access, balance, expiration and Allowed APIs. |
-| Invalid parameter / 400 | Copy the exact example model, action, resolution and JSON shape. Do not combine unrelated action fields. |
+| Invalid parameter / 400 | Use a size such as 1024*1024 and a supported count. Add reachable image URLs only when editing. |
 | `pending` or an empty media list | Query the same task ID again. Never regenerate just to poll. |
 | HTTP 429 | Wait, reduce concurrency and check service limits; do not enable automatic paid retries. |
 | Timeout / 5xx / failed task | Inspect the original task or request history before resubmitting. Contact support with task/trace ID, never your key. |
