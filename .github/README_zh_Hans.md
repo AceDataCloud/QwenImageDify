@@ -1,14 +1,14 @@
 <!-- Generated from readme/README_zh_Hans.md by AceDataCloud/Index plans/plugin-readme-audit/render_channel_readmes.py. -->
 
-# Qwen Image Dify 插件：手把手教程
+# Qwen Image Dify 插件
 
-生成一张 Qwen Image 图片。从获取 Key 开始，按下面步骤在 Dify 中看到第一次结果。工作流截图来自 Dify CE 1.20.0 英文界面，在隔离环境中使用合成响应，不代表真实生成。凭据截图可能是旧版界面，其他版本可能调整菜单位置。本插件为 Ace Data Cloud 独立集成，未声称获得阿里巴巴或 Qwen 团队的授权或背书。
+生成一张 Qwen Image 图片。工作流截图展示使用示例响应的测试。本插件为 Ace Data Cloud 独立集成，未声称获得阿里巴巴或 Qwen 团队的授权或背书。
 
 [English](README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
 
-## 1. 安装正确的插件
+## 1. 安装插件
 
-打开 [Qwen Image 官方市场页](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image)，确认作者是 **acedatacloud**，点击 **Install（安装）**并选择你的 Dify 工作区。回到 Dify，进入 **Integrations（集成）→ Tools（工具）→ Tool Plugin（工具插件）**，找到 **Qwen Image**，卡片应显示 **From Marketplace**。早期版本可能显示简称 **Qwen Image**。
+在 Dify Marketplace 打开 [Qwen Image](https://marketplace.dify.ai/plugin/acedatacloud/qwen-image)，点击 **Install（安装）**并选择工作区。在 Dify 中打开 **Integrations → Tools → Tool Plugin → Qwen Image**。
 
 如果无法访问市场，请让 Dify 管理员检查安装权限和网络；插件需要能通过 HTTPS 连接 `api.acedata.cloud`。
 
