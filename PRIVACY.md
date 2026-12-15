@@ -1,6 +1,6 @@
 # Privacy policy — Qwen Image by Ace Data Cloud
 
-Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by Alibaba or the Qwen team. The plugin icon is original artwork for this integration.
+Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by Alibaba or the Qwen team. The plugin uses the existing blue Qwen product artwork from the Ace Data Cloud service catalog. Qwen names and marks belong to their respective owners; use here does not imply endorsement or a grant of trademark rights.
 
 Effective date: 2026-10-07. Maintainer/contact: Ace Data Cloud, dev@acedata.cloud.
 
